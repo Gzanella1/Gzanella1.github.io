@@ -1,334 +1,589 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giovani | Creative Developer</title>
-    <meta name="description" content="Portfolio of a creative developer specializing in modern web technologies.">
-    <!-- Fonts: Fira Code for code, Inter for UI -->
+    <title>Giovani Zanella | Desenvolvedor full stack júnior</title>
+    <meta name="description"
+        content="Giovani Zanella da Maia: desenvolvedor full stack júnior e estudante de Ciência da Computação. Projetos com Java, Spring Boot, Angular, JavaScript e Python.">
+    <meta property="og:title" content="Giovani Zanella | Desenvolvedor full stack júnior">
+    <meta property="og:description"
+        content="APIs REST com Spring Boot, aplicações web e jogos. Veja os projetos e o código no GitHub.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0a0a0b">
+    <script>document.documentElement.classList.add('js');</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 </head>
 
 <body>
-    <canvas id="bg-canvas"></canvas>
-    <div class="app-container">
-        <!-- Navigation -->
-        <nav class="navbar">
-            <div class="logo">&lt;Giovani Zanella da Maia /&gt;</div>
-            <button class="hamburger" aria-label="Toggle navigation">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
+    <div class="backdrop" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <!-- Navegação -->
+    <header class="nav">
+        <a class="nav-brand" href="#top" aria-label="Giovani Zanella, início">
+            <span class="brand-mark">GZ</span>
+            <span class="brand-name">Giovani Zanella</span>
+        </a>
+        <nav aria-label="Principal">
             <ul class="nav-links">
-                <li><a href="#about"><span class="hash">#</span>sobre</a></li>
-                <li><a href="#stack"><span class="hash">#</span>tecnologias</a></li>
-                <li><a href="#projects"><span class="hash">#</span>Projetos</a></li>
-                <li><a href="#contact"><span class="hash">#</span>contato</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
             </ul>
         </nav>
+        <button class="cmdk-trigger" type="button" aria-haspopup="dialog" aria-controls="cmdk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+            </svg>
+            <span class="cmdk-trigger-label">Menu</span>
+            <kbd class="cmdk-kbd">Ctrl K</kbd>
+        </button>
+    </header>
 
-        <!-- Hero Section -->
-        <header id="about" class="hero">
-            <div class="hero-content">
-                <p class="comment">// Bem-vindo(a) ao meu portfólio</p>
-                <h1 class="glitch-text">Olá, eu sou <span class="accent" data-text="Giovani"> Giovani</span></h1>
-                <h2 id="typewriter"></h2>
-                <p class="hero-desc">
-                    Explorando a <span class="text-highlight">Ciência da Computação</span> com foco em
-                    <span class="text-highlight">Desenvolvimento de Software</span>,
-                    <span class="text-highlight">Estruturas de Dados</span> e
-                    <span class="text-highlight">Sistemas Web</span>.
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <p class="eyebrow reveal">
+                <span class="status-dot" aria-hidden="true"></span>
+                Aberto a vagas júnior e projetos freelance
+            </p>
+
+            <h1 class="hero-name">
+                <span class="hero-line"><span>Giovani</span></span>
+                <span class="hero-line"><span>Zanella<span class="hero-dot">.</span></span></span>
+            </h1>
+
+            <div class="hero-meta">
+                <p class="hero-role reveal">Desenvolvedor <em>full stack</em> júnior, com base forte em Java e
+                    Spring Boot.</p>
+                <p class="hero-desc reveal">
+                    Estudo Ciência da Computação e construo sistemas completos: modelo o banco de dados, escrevo a
+                    API e faço a interface que conversa com ela.
                 </p>
-                <div class="cta-group">
-                    <a href="#projects" class="btn btn-primary">view_projects()</a>
-                    <a href="#contact" class="btn btn-secondary">contact_me()</a>
+                <div class="hero-actions reveal">
+                    <a href="#projetos" class="btn btn-primary">
+                        Ver projetos
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </a>
+                    <button type="button" class="btn btn-ghost" data-copy-email>
+                        <span data-copy-label>Copiar e-mail</span>
+                    </button>
                 </div>
             </div>
-            <div class="hero-decoration">
-                <div class="code-snippet">
-                    <div class="window-controls">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                    </div>
-                    <pre><code>
-<span class="keyword">class</span> <span class="class-name">Developer</span> {
-  <span class="keyword">constructor</span>() {
-    <span class="this">this</span>.name = <span class="string">"Giovani"</span>;
-    <span class="this">this</span>.role = <span class="string">"Full Stack"</span>;
-    <span class="this">this</span>.coffee = <span class="boolean">true</span>;
-  }
 
-  <span class="function">code</span>() {
-    <span class="keyword">return</span> <span class="string">"Building the future..."</span>;
-  }
-}
-                    </code></pre>
-                </div>
-            </div>
-        </header>
-
-        <!-- Tech Stack -->
-        <section id="stack" class="section">
-            <h2 class="section-title">Technologies</h2>
-            <div class="tech-grid">
-                <div class="tech-card">
-                    <i class="devicon-javascript-plain colored"></i>
-                    <span>JavaScript</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-typescript-plain colored"></i>
-                    <span>TypeScript</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-css3-plain colored"></i>
-                    <span>CSS</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-java-plain colored"></i>
-                    <span>Java</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-spring-plain colored"></i>
-                    <span>Spring Boot</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-cplusplus-plain colored"></i>
-                    <span>C++</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-python-plain colored"></i>
-                    <span>Python</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-nodejs-plain-wordmark colored"></i>
-                    <span>Node.js</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-git-plain colored"></i>
-                    <span>Git</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-docker-plain colored"></i>
-                    <span>Docker</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-postgresql-plain colored"></i>
-                    <span>SQL</span>
-                </div>
-                <div class="tech-card">
-                    <i class="devicon-figma-plain colored"></i>
-                    <span>Figma</span>
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>Java</span><i></i><span>Spring Boot</span><i></i><span>Angular</span><i></i>
+                    <span>JavaScript</span><i></i><span>TypeScript</span><i></i><span>MySQL</span><i></i>
+                    <span>Python</span><i></i><span>OpenGL</span><i></i><span>Git</span><i></i>
+                    <span>Java</span><i></i><span>Spring Boot</span><i></i><span>Angular</span><i></i>
+                    <span>JavaScript</span><i></i><span>TypeScript</span><i></i><span>MySQL</span><i></i>
+                    <span>Python</span><i></i><span>OpenGL</span><i></i><span>Git</span><i></i>
                 </div>
             </div>
         </section>
 
-        <!-- Projects -->
-        <section id="projects" class="section">
-            <h2 class="section-title">Projects</h2>
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <div class="card-image">
-                        <img src="assets/imagem1.png" alt="Project 1 Image" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="project-title">Blobby Volley</h3>
-                        <p class="project-desc">Tecnologias: </p>
-                        <ul class="project-tags">
-                            <li>Python</li>
-                            <li>GLFW</li>
-                        </ul>
-                    </div>
-                    <div class="card-details">
-                        <h4>Descrição do Projeto</h4>
-                        <p>Blobby Volley é um jogo de Volleyball desenvolvido durante a diciplia de computação grafica,
-                            que permite que os jogadores competam contra outros jogadores. para o jogador 1 é controlado
-                            pelo teclado wasd e para o jogador 2 é controlado pelas teclas setas.</p>
-                        <div class="detail-links">
-                            <a href="#" target="_blank" class="btn btn-primary">View Live</a>
-                            <a href="https://github.com/Gzanella1/CgBloobb" target="_blank" class="btn btn-secondary">GitHub Repo</a>
-                        </div>
-                        <button class="close-btn" aria-label="Close details">×</button>
-                    </div>
+        <!-- Sobre -->
+        <section class="section" id="sobre" aria-labelledby="sobre-title">
+            <header class="section-head reveal">
+                <p class="kicker"><span>01</span> Sobre</p>
+                <h2 class="section-title" id="sobre-title">Um pouco <em>sobre mim</em></h2>
+            </header>
+
+            <div class="bento">
+                <article class="tile tile-about reveal">
+                    <p class="tile-label">Quem sou</p>
+                    <p class="tile-lead">
+                        Sou estudante de Ciência da Computação e desenvolvo principalmente com Java e Spring Boot.
+                    </p>
+                    <p class="tile-text">
+                        Já construí APIs REST, aplicações web com Angular e JavaScript, um xadrez orientado a
+                        objetos e um jogo com OpenGL, em disciplinas da faculdade, no programa Entra21 e em
+                        projetos em equipe.
+                    </p>
                 </article>
 
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div class="card-image">
-                        <img src="assets/despensaLOgo.jpeg" alt="DesPensa Logo" class="project-img">
+                <article class="tile tile-focus reveal">
+                    <p class="tile-label">Foco</p>
+                    <ol class="focus-list">
+                        <li><span>01</span>APIs REST com Java e Spring Boot</li>
+                        <li><span>02</span>Sistemas web de ponta a ponta</li>
+                        <li><span>03</span>Estruturas de dados e orientação a objetos</li>
+                    </ol>
+                </article>
+
+                <article class="tile tile-edu reveal">
+                    <p class="tile-label">Formação</p>
+                    <ul class="edu-list">
+                        <li>
+                            <strong>Ciência da Computação</strong>
+                            <span>Bacharelado</span>
+                        </li>
+                        <li>
+                            <strong>Entra21 · Blusoft</strong>
+                            <span>Formação em desenvolvimento de software, 2022</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="tile tile-code reveal" aria-hidden="true">
+                    <div class="code-dots"><i></i><i></i><i></i><span>desenvolvedor.js</span></div>
+                    <pre><code><span class="tk-k">class</span> <span class="tk-c">Desenvolvedor</span> {
+  <span class="tk-k">constructor</span>() {
+    <span class="tk-t">this</span>.nome  = <span class="tk-s">"Giovani"</span>;
+    <span class="tk-t">this</span>.stack = [<span class="tk-s">"Java"</span>, <span class="tk-s">"Spring"</span>];
+    <span class="tk-t">this</span>.cafe  = <span class="tk-b">true</span>;
+  }
+}</code></pre>
+                </article>
+            </div>
+        </section>
+
+        <!-- Stack -->
+        <section class="section" id="stack" aria-labelledby="stack-title">
+            <header class="section-head reveal">
+                <p class="kicker"><span>02</span> Stack</p>
+                <h2 class="section-title" id="stack-title">Ferramentas <em>que eu uso</em></h2>
+                <p class="section-lead">Cada tecnologia mostra em quais projetos ela aparece. Clique no nome de um
+                    projeto para ir até ele.</p>
+            </header>
+
+            <div class="stack-filters reveal" role="group" aria-label="Filtrar tecnologias">
+                <button type="button" class="filter" data-filter="all" aria-pressed="true">Todas <span>12</span></button>
+                <button type="button" class="filter" data-filter="back" aria-pressed="false">Back-end <span>4</span></button>
+                <button type="button" class="filter" data-filter="front" aria-pressed="false">Front-end <span>4</span></button>
+                <button type="button" class="filter" data-filter="outros" aria-pressed="false">Outras <span>4</span></button>
+            </div>
+
+            <ul class="tech-grid reveal">
+                <li class="tech" data-cat="back" style="--c: #f89820">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-java-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">4 projetos</span>
                     </div>
-                    <div class="card-content">
+                    <h3 class="tech-name">Java</h3>
+                    <p class="tech-role">Linguagem principal</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#despensa">DesPensa</a></li><li><a href="#connaction">ConnAction</a></li><li><a href="#tributario">Tributário</a></li><li><a href="#xadrez">Xadrez</a></li></ul>
+                </li>
+                <li class="tech" data-cat="back" style="--c: #6db33f">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-spring-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">3 projetos</span>
+                    </div>
+                    <h3 class="tech-name">Spring Boot</h3>
+                    <p class="tech-role">APIs REST</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#despensa">DesPensa</a></li><li><a href="#connaction">ConnAction</a></li><li><a href="#tributario">Tributário</a></li></ul>
+                </li>
+                <li class="tech" data-cat="back" style="--c: #00a1c9">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-mysql-original colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">2 projetos</span>
+                    </div>
+                    <h3 class="tech-name">MySQL</h3>
+                    <p class="tech-role">Banco de dados</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#despensa">DesPensa</a></li><li><a href="#connaction">ConnAction</a></li></ul>
+                </li>
+                <li class="tech" data-cat="back" style="--c: #5fa04e">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">1 projeto</span>
+                    </div>
+                    <h3 class="tech-name">Node.js</h3>
+                    <p class="tech-role">Servidor com Express</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#despensa">DesPensa</a></li></ul>
+                </li>
+                <li class="tech" data-cat="front" style="--c: #f7df1e">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-javascript-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">2 projetos</span>
+                    </div>
+                    <h3 class="tech-name">JavaScript</h3>
+                    <p class="tech-role">Interfaces web</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#despensa">DesPensa</a></li><li><a href="#top">Este portfólio</a></li></ul>
+                </li>
+                <li class="tech" data-cat="front" style="--c: #3178c6">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-typescript-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">1 projeto</span>
+                    </div>
+                    <h3 class="tech-name">TypeScript</h3>
+                    <p class="tech-role">Tipagem no front-end</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#connaction">ConnAction</a></li></ul>
+                </li>
+                <li class="tech" data-cat="front" style="--c: #dd0031">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-angular-plain" aria-hidden="true"></i></span>
+                        <span class="tech-count">1 projeto</span>
+                    </div>
+                    <h3 class="tech-name">Angular</h3>
+                    <p class="tech-role">Aplicação em componentes</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#connaction">ConnAction</a></li></ul>
+                </li>
+                <li class="tech" data-cat="front" style="--c: #e34f26">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-html5-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">2 projetos</span>
+                    </div>
+                    <h3 class="tech-name">HTML e CSS</h3>
+                    <p class="tech-role">Layout e estilo</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#despensa">DesPensa</a></li><li><a href="#top">Este portfólio</a></li></ul>
+                </li>
+                <li class="tech" data-cat="outros" style="--c: #3776ab">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-python-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">1 projeto</span>
+                    </div>
+                    <h3 class="tech-name">Python</h3>
+                    <p class="tech-role">Jogos e scripts</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#blobby">Blobby Volley</a></li></ul>
+                </li>
+                <li class="tech" data-cat="outros" style="--c: #5586a4">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-opengl-plain" aria-hidden="true"></i></span>
+                        <span class="tech-count">1 projeto</span>
+                    </div>
+                    <h3 class="tech-name">OpenGL</h3>
+                    <p class="tech-role">Computação gráfica</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#blobby">Blobby Volley</a></li></ul>
+                </li>
+                <li class="tech" data-cat="outros" style="--c: #3b7fc4">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">1 projeto</span>
+                    </div>
+                    <h3 class="tech-name">C++</h3>
+                    <p class="tech-role">Cálculo numérico</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="https://github.com/Gzanella1/ifnum" target="_blank" rel="noopener">ifnum ↗</a></li></ul>
+                </li>
+                <li class="tech" data-cat="outros" style="--c: #f05032">
+                    <div class="tech-top">
+                        <span class="tech-icon"><i class="devicon-git-plain colored" aria-hidden="true"></i></span>
+                        <span class="tech-count">5 projetos</span>
+                    </div>
+                    <h3 class="tech-name">Git</h3>
+                    <p class="tech-role">Versionamento</p>
+                    <ul class="tech-uses" aria-label="Usado em"><li><a href="#projetos">Todos os projetos</a></li></ul>
+                </li>
+            </ul>
+
+            <p class="stack-also reveal">
+                <span>Também já usei</span>
+                Spring Security · Spring Data JPA · Swagger · H2 · Lombok · Express · Pillow · Docker · Figma
+            </p>
+        </section>
+
+        <!-- Projetos -->
+        <section class="section" id="projetos" aria-labelledby="projetos-title">
+            <header class="section-head reveal">
+                <p class="kicker"><span>03</span> Projetos</p>
+                <h2 class="section-title" id="projetos-title">Trabalhos <em>selecionados</em></h2>
+                <p class="section-lead">Cinco projetos, de disciplinas da faculdade a trabalhos em equipe. Todos
+                    têm o código aberto no GitHub.</p>
+            </header>
+
+            <ol class="projects">
+                <!-- DesPensa -->
+                <li class="project reveal" id="despensa">
+                    <div class="cover cover--despensa">
+                        <img src="assets/despensa-logo.webp" alt="Logotipo do DesPensa" class="despensa-logo"
+                            width="807" height="333" loading="lazy">
+                        <div class="chip chip--light chip-a" aria-hidden="true"><i class="dot dot--red"></i>Vencido
+                            · Leite</div>
+                        <div class="chip chip--light chip-b" aria-hidden="true"><i class="dot dot--amber"></i>Estoque
+                            baixo · Arroz</div>
+                        <div class="chip chip--dark chip-c" aria-hidden="true"><i class="dot dot--green"></i>3
+                            receitas com o seu estoque</div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-index">01 <span>Full stack · Em equipe · 2025</span></p>
                         <h3 class="project-title">DesPensa</h3>
-                        <p class="project-desc">Gerenciador de estoque com funcionalidade principal de criação de cardapios.</p>
-                        <ul class="project-tags">
+                        <p class="project-tagline">Gestão de despensa para escolas, creches e hotéis, que sugere
+                            cardápios com o que já está no estoque.</p>
+                        <p class="project-text">Quem cuida da alimentação de uma instituição precisa saber o que
+                            tem, o que está vencendo e o que dá para cozinhar. O DesPensa responde às três: controla
+                            entradas e saídas, avisa quando algo acaba ou vence e transforma os ingredientes
+                            disponíveis em sugestões de receita.</p>
+                        <ul class="project-points">
+                            <li>Cardápios gerados com a API do Spoonacular: os ingredientes são filtrados pelo tipo
+                                de refeição, as receitas priorizam o que já existe no estoque e, ao escolher uma, os
+                                ingredientes usados saem do estoque automaticamente.</li>
+                            <li>Alertas com nível de urgência para estoque baixo, validade próxima e produto
+                                vencido.</li>
+                            <li>API REST em Spring Boot com JPA e MySQL, cobrindo instituições, pessoas com
+                                restrições alimentares, alimentos, movimentações e cardápios.</li>
+                        </ul>
+                        <ul class="tags">
                             <li>Java</li>
-                            <li>Stpring Boot</li>
-                            <li>HTML</li>
-                            <li>CSS</li>
+                            <li>Spring Boot</li>
+                            <li>JPA</li>
+                            <li>MySQL</li>
                             <li>JavaScript</li>
+                            <li>Node.js</li>
+                            <li>Spoonacular API</li>
+                        </ul>
+                        <a class="project-link" href="https://github.com/Gzanella1/DesPensa" target="_blank"
+                            rel="noopener">Ver código no GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </li>
+
+                <!-- ConnAction -->
+                <li class="project reveal" id="connaction">
+                    <div class="cover cover--connaction">
+                        <p class="conn-wordmark" aria-label="ConnAction">Conn<span>Action</span></p>
+                        <div class="chip chip--light chip-a" aria-hidden="true">#educação</div>
+                        <div class="chip chip--light chip-b" aria-hidden="true">#meio-ambiente</div>
+                        <div class="chip chip--light chip-d" aria-hidden="true">#animais</div>
+                        <div class="chip chip--dark chip-c" aria-hidden="true"><i class="dot dot--green"></i>Evento
+                            compatível com seus interesses</div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-index">02 <span>Full stack · Em equipe · Entra21 · 2022</span></p>
+                        <h3 class="project-title">ConnAction</h3>
+                        <p class="project-tagline">Plataforma web que aproxima ONGs de voluntários por meio de
+                            eventos sociais.</p>
+                        <p class="project-text">ONGs precisam de gente para os seus eventos, e muita gente quer
+                            ajudar, mas não sabe onde. No ConnAction, o voluntário escolhe tags de interesse no
+                            cadastro e encontra eventos compatíveis, enquanto a ONG publica eventos com vagas e
+                            acompanha quem se inscreveu.</p>
+                        <ul class="project-points">
+                            <li>Jornadas separadas para voluntários e ONGs: cadastro, perfil, organizações,
+                                eventos com vagas e histórico de participação.</li>
+                            <li>Contribuição financeira pelo perfil da organização, para quem não pode ir
+                                presencialmente, e patrocinadores por evento.</li>
+                            <li>Front-end em Angular com componentes de formulário reutilizáveis e back-end em
+                                Spring Boot com Spring Security e MySQL.</li>
+                        </ul>
+                        <ul class="tags">
+                            <li>Angular</li>
+                            <li>TypeScript</li>
+                            <li>Java</li>
+                            <li>Spring Boot</li>
+                            <li>Spring Security</li>
                             <li>MySQL</li>
                         </ul>
+                        <a class="project-link" href="https://github.com/Gzanella1/Projeto-final-entra21"
+                            target="_blank" rel="noopener">Ver código no GitHub <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div class="card-details">
-                        <h4>Descrição do Projeto</h4>
-                        <p>Projeto desenvolvido com a necessidade de gerenciar estoques e alimentos, onde a aplicação 
-                            possui funcionalidade principal de criação de cardapios, ferando cardapios com os alimentos que possui no estoque. 
-                            Com alertas de estoque baixo e alimentos proximo ao vencimento para que consiga utilizar antes do vencimento, evitando o desperdicio.
-                            Para o gerencimento de cardapios utilizei a API do spoonacular, que ve o que tem e gera receitas.
-                        </p>
-                        <div class="detail-links">
-                            <a href="#" target="_blank" class="btn btn-primary">View Live</a>
-                            <a href="https://github.com/Gzanella1/DesPensa" target="_blank" class="btn btn-secondary">GitHub Repo</a>
-                        </div>
-                        <button class="close-btn" aria-label="Close details">×</button>
-                    </div>
-                </article>
+                </li>
 
-                <!-- Project 3 -->
-                <article class="project-card">
-                    <div class="card-image">
-                        <img src="assets/conection.png" alt="ConnAction Image" class="project-img">
+                <!-- Gerenciamento Tributário -->
+                <li class="project reveal" id="tributario">
+                    <div class="cover cover--tributario" aria-hidden="true">
+                        <div class="terminal">
+                            <div class="terminal-bar"><i></i><i></i><i></i><span>localhost:8080</span></div>
+                            <ul class="terminal-lines">
+                                <li><b class="m-post">POST</b><span>/contribuinte</span><em>200</em></li>
+                                <li><b class="m-post">POST</b><span>/imovel</span><em>200</em></li>
+                                <li><b class="m-get">GET</b><span>/imovel/todos</span><em>200</em></li>
+                                <li><b class="m-post">POST</b><span>/tributos/iptu</span><em>200</em></li>
+                                <li><b class="m-get">GET</b><span>/tributos/itbi</span><em>200</em></li>
+                            </ul>
+                        </div>
+                        <div class="chip chip--dark chip-a">Swagger UI</div>
+                        <div class="chip chip--dark chip-c">H2 · banco em memória</div>
                     </div>
-                    <div class="card-content">
-                        <h3 class="project-title">ConnAction</h3>
-                        <p class="project-desc">Projeto desenvolvido como trabalho final do curso Entra21, 
-                            realizado em grupo, com foco na aplicação prática dos conhecimentos adquiridos ao longo da formação. A iniciativa reforça o trabalho em equipe e a criação de soluções tecnológicas com impacto social.</p>
-                        <ul class="project-tags">
-                            <li>React</li>
-                            <li>OpenAI API</li>
-                            <li>Vite</li>
+                    <div class="project-body">
+                        <p class="project-index">03 <span>Back-end · Individual · 2023</span></p>
+                        <h3 class="project-title">Gerenciamento Tributário</h3>
+                        <p class="project-tagline">API REST para gestão de tributos municipais: contribuintes,
+                            imóveis, IPTU e ITBI.</p>
+                        <p class="project-text">Um projeto para praticar a construção de uma API em camadas com
+                            Spring Boot. Cada recurso tem controller, service, repository e DTO próprios, o que
+                            separa as regras de negócio do acesso a dados e do que a API expõe.</p>
+                        <ul class="project-points">
+                            <li>Endpoints para cadastrar contribuintes e imóveis, listar e buscar imóveis e
+                                registrar e consultar IPTU e ITBI.</li>
+                            <li>Banco H2 em memória com Spring Data JPA: o projeto roda sem instalar nenhum banco.
+                            </li>
+                            <li>Documentação interativa dos endpoints com Swagger UI.</li>
                         </ul>
+                        <ul class="tags">
+                            <li>Java 17</li>
+                            <li>Spring Boot</li>
+                            <li>Spring Data JPA</li>
+                            <li>H2</li>
+                            <li>Swagger</li>
+                            <li>Lombok</li>
+                        </ul>
+                        <a class="project-link" href="https://github.com/Gzanella1/Gerenciamento-Tributario"
+                            target="_blank" rel="noopener">Ver código no GitHub <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div class="card-details">
-                        <h4>Descrição do Projeto</h4>
-                        <p>O ConnAction é uma aplicação web que conecta ONGs e voluntários, facilitando a divulgação e 
-                            a participação em eventos sociais. A plataforma permite que voluntários encontrem eventos 
-                            alinhados aos seus interesses por meio de tags escolhidas no cadastro, enquanto as ONGs conseguem 
-                            alcançar pessoas dispostas a ajudar. Para quem não pode participar presencialmente,
-                            o sistema oferece a opção de contribuição monetária diretamente no perfil da organização, onde também são exibidos seus dados e todos os eventos que ela promove..</p>
-                        <div class="detail-links">
-                            <a href="#" target="_blank" class="btn btn-primary">View Live</a>
-                            <a href="https://github.com/Gzanella1/Projeto-final-entra21" target="_blank" class="btn btn-secondary">GitHub Repo</a>
-                        </div>
-                        <button class="close-btn" aria-label="Close details">×</button>
-                    </div>
-                </article>
+                </li>
 
-                <!-- Project 4 -->
-                <article class="project-card">
-                    <div class="card-image">
-                        <img src="assets/xadre.jpg" alt="Xadrez" class="project-img">
+                <!-- Xadrez -->
+                <li class="project reveal" id="xadrez">
+                    <div class="cover cover--xadrez" aria-hidden="true">
+                        <div class="console">
+                            <div class="console-main">
+                                <p class="console-prompt">Source: <em>c2</em></p>
+                                <div class="board">
+                                    <b>8</b><i class="y">T</i><i class="y">C</i><i class="y">B</i><i class="y">Q</i><i class="y">K</i><i class="y">B</i><i class="y">C</i><i class="y">T</i>
+                                    <b>7</b><i class="y">P</i><i class="y">P</i><i class="y">P</i><i class="y">P</i><i class="y">P</i><i class="y">P</i><i class="y">P</i><i class="y">P</i>
+                                    <b>6</b><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i>
+                                    <b>5</b><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i>
+                                    <b>4</b><i>-</i><i>-</i><i class="hl">-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i>
+                                    <b>3</b><i>-</i><i>-</i><i class="hl">-</i><i>-</i><i>-</i><i>-</i><i>-</i><i>-</i>
+                                    <b>2</b><i class="c">P</i><i class="c">P</i><i class="c">P</i><i class="c">P</i><i class="c">P</i><i class="c">P</i><i class="c">P</i><i class="c">P</i>
+                                    <b>1</b><i class="c">T</i><i class="c">C</i><i class="c">B</i><i class="c">Q</i><i class="c">K</i><i class="c">B</i><i class="c">C</i><i class="c">T</i>
+                                    <b class="f"></b><i class="f">a</i><i class="f">b</i><i class="f">c</i><i class="f">d</i><i class="f">e</i><i class="f">f</i><i class="f">g</i><i class="f">h</i>
+                                </div>
+                            </div>
+                            <div class="console-side">
+                                <p>Captured pieces:</p>
+                                <p>White: <span class="c">[]</span></p>
+                                <p>Black: <span class="y">[]</span></p>
+                                <p class="console-gap">Turn : 1</p>
+                                <p>Esperando o jogador :</p>
+                                <p class="console-player">BRANCO</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-content">
-                        <h3 class="project-title">Xadres </h3>
-                        <p class="project-desc">Projeto desenvolvido como trabalho final de disciplina de programação orientada 
-                            a objetos,  com foco na aplicação prática dos conhecimentos adquiridos ao longo da formação. 
-                        </p>
-                        <ul class="project-tags">
+                    <div class="project-body">
+                        <p class="project-index">04 <span>Orientação a objetos · 2024</span></p>
+                        <h3 class="project-title">Xadrez</h3>
+                        <p class="project-tagline">Xadrez para dois jogadores no terminal, escrito em Java puro.</p>
+                        <p class="project-text">Trabalho final de Programação Orientada a Objetos II. O desafio foi
+                            modelar o jogo com responsabilidades bem separadas: a camada de tabuleiro (Board, Piece
+                            e Position) não conhece as regras do xadrez, que ficam em ChessMatch e nas classes de
+                            cada peça.</p>
+                        <ul class="project-points">
+                            <li>Movimentos de todas as peças, captura, xeque, xeque-mate, en passant e promoção de
+                                peão.</li>
+                            <li>Interface no terminal com cores, destaque dos movimentos possíveis, indicação do
+                                turno e lista de peças capturadas.</li>
+                            <li>Herança e polimorfismo nas peças: cada uma calcula os próprios movimentos a partir
+                                de uma classe abstrata comum.</li>
+                        </ul>
+                        <ul class="tags">
                             <li>Java</li>
+                            <li>POO</li>
+                            <li>UML</li>
                         </ul>
+                        <a class="project-link" href="https://github.com/Gzanella1/JogoXadrez" target="_blank"
+                            rel="noopener">Ver código no GitHub <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div class="card-details">
-                        <h4>About the Project</h4>
-                        <p>Este projeto é uma implementação de um jogo de xadrez em Java.
-                            Ele simula um tabuleiro de xadrez com todas as regras do jogo,
-                            permitindo que dois jogadores joguem entre si. O projeto foi desenvolvido 
-                            com o objetivo de praticar conceitos de programação orientada a objetos, 
-                            como encapsulamento, herança e polimorfismo.
-                            
-                        </p>
-                        <div class="detail-links">
-                            <a href="#" target="_blank" class="btn btn-primary">View Live</a>
-                            <a href="https://github.com/Gzanella1/JogoXadrez" target="_blank" class="btn btn-secondary">GitHub Repo</a>
+                </li>
+
+                <!-- Blobby Volley -->
+                <li class="project reveal" id="blobby">
+                    <div class="cover cover--blobby">
+                        <div class="game-window">
+                            <img src="assets/imagem1.webp"
+                                alt="Tela do jogo: duas gosmas, uma vermelha e uma azul, separadas pela rede numa quadra de areia"
+                                width="800" height="618" loading="lazy">
                         </div>
-                        <button class="close-btn" aria-label="Close details">×</button>
+                        <div class="keys keys-a" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>D</kbd></div>
+                        <div class="keys keys-b" aria-hidden="true"><kbd><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="rotate:-90deg"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></kbd><kbd><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></kbd><kbd><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="rotate:90deg"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></kbd></div>
                     </div>
-                </article>
-
-
-
-                <!-- Project 5 -->
-                <article class="project-card">
-                    <div class="card-image">
-                        <img src="assets/gerenciamentoTributario.png" alt="Gerenciamento Tributario Image" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="project-title">Gerenciamento tributario </h3>
-                        <p class="project-desc">Responsive chat interface for LLM interaction.</p>
-                        <ul class="project-tags">
-                            <li>React</li>
-                            <li>OpenAI API</li>
-                            <li>Vite</li>
+                    <div class="project-body">
+                        <p class="project-index">05 <span>Computação Gráfica · Individual · 2025</span></p>
+                        <h3 class="project-title">Blobby Volley</h3>
+                        <p class="project-tagline">Vôlei 2D para dois jogadores no mesmo teclado, feito com OpenGL
+                            em Python.</p>
+                        <p class="project-text">Desenvolvido na disciplina de Computação Gráfica, com renderização
+                            em OpenGL e física escrita do zero. Cada jogador controla uma gosma: o jogador 1 usa W, A
+                            e D, o jogador 2 usa as setas, e vence quem fizer 10 pontos primeiro.</p>
+                        <ul class="project-points">
+                            <li>Física própria com gravidade, atrito e elasticidade, e colisões círculo–círculo
+                                (bola e jogador) e círculo–retângulo (bola e rede).</li>
+                            <li>Fundo carregado como textura OpenGL a partir de uma imagem, com Pillow.</li>
+                            <li>Código dividido em módulos: entidades, física, gráficos e núcleo do jogo (entrada,
+                                placar e regras).</li>
                         </ul>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>PyOpenGL</li>
+                            <li>GLFW</li>
+                            <li>Pillow</li>
+                        </ul>
+                        <a class="project-link" href="https://github.com/Gzanella1/CgBloobb" target="_blank"
+                            rel="noopener">Ver código no GitHub <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div class="card-details">
-                        <h4>About the Project</h4>
-                        <p>A clean, markdown-supported chat interface for connecting with various LLMs. Includes history
-                            management, code highlighting, and streaming responses.</p>
-                        <div class="detail-links">
-                            <a href="#" target="_blank" class="btn btn-primary">View Live</a>
-                            <a href="" target="_blank" class="btn btn-secondary">GitHub Repo</a>
-                        </div>
-                        <button class="close-btn" aria-label="Close details">×</button>
-                    </div>
-                </article>
-            </div>
+                </li>
+            </ol>
         </section>
 
-        <!-- Contact -->
-        <section id="contact" class="section contact-section">
-            <div class="contact-content">
-                <h2 class="huge-text">VAMOS<br>TRABALHAR<br>JUNTOS?</h2>
+        <!-- Contato -->
+        <section class="section contact" id="contato" aria-labelledby="contato-title">
+            <p class="kicker reveal"><span>04</span> Contato</p>
+            <h2 class="contact-title reveal" id="contato-title">Vamos <em>conversar?</em></h2>
+            <p class="contact-desc reveal">
+                Estou aberto a vagas de desenvolvedor júnior e a projetos freelance. Tem uma vaga, uma ideia ou um
+                projeto em mente? Me mande um e-mail.
+            </p>
 
-                <div class="contact-details">
-                    <p class="contact-desc">
-                        Estou disponível para projetos freelance e novas oportunidades.
-                        Tem uma ideia incrível? Vamos transformá-la em realidade.
-                    </p>
-                    <a href="mailto:giovanizanellaes@gmail.com" class="email-btn">
-                        <span>giovanizanelladamaia123@gmail.com</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
-
-                <div class="social-links">
-                    <a href="#" class="social-link" aria-label="GitHub">
-                        <i class="devicon-github-original"></i>
-                    </a>
-                    <a href="#" class="social-link" aria-label="LinkedIn">
-                        <i class="devicon-linkedin-plain"></i>
-                    </a>
-                    <a href="#" class="social-link" aria-label="Instagram">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"
-                            fill="currentColor">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                    </a>
-                </div>
+            <div class="contact-mail reveal">
+                <a class="mail-link" href="mailto:giovanizanelladamaia123@gmail.com">giovanizanelladamaia123@gmail.com</a>
+                <button type="button" class="btn btn-ghost btn-sm" data-copy-email>
+                    <span data-copy-label>Copiar</span>
+                </button>
             </div>
+
+            <ul class="socials reveal">
+                <li>
+                    <a href="https://github.com/Gzanella1" target="_blank" rel="noopener">
+                        <i class="devicon-github-original" aria-hidden="true"></i> GitHub <span aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <!-- TODO: preencher a URL do LinkedIn e descomentar
+                <li>
+                    <a href="URL_DO_LINKEDIN" target="_blank" rel="noopener">
+                        <i class="devicon-linkedin-plain" aria-hidden="true"></i> LinkedIn <span aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                -->
+                <!-- TODO: preencher a URL do Instagram e descomentar
+                <li>
+                    <a href="URL_DO_INSTAGRAM" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+                </li>
+                -->
+            </ul>
         </section>
+    </main>
 
-        <footer class="footer">
-            <p>Built with <span class="heart">♥</span> & code by Giovani</p>
-        </footer>
-    </div>
+    <footer class="footer">
+        <p>© <span data-year>2026</span> Giovani Zanella da Maia</p>
+        <p>Feito à mão com HTML, CSS e JavaScript, sem frameworks</p>
+        <a href="#top">Voltar ao topo ↑</a>
+    </footer>
 
-    <script src="js/particles.js"></script>
+    <!-- Paleta de comandos (Ctrl/⌘ + K) -->
+    <dialog class="cmdk" id="cmdk" aria-label="Navegação rápida">
+        <div class="cmdk-box">
+            <div class="cmdk-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+                </svg>
+                <input type="text" class="cmdk-input" placeholder="Busque uma seção, um projeto ou uma tecnologia"
+                    autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true"
+                    aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Buscar seção, projeto ou ação">
+                <kbd>Esc</kbd>
+            </div>
+            <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Resultados"></ul>
+            <p class="cmdk-foot"><kbd>↑</kbd><kbd>↓</kbd> navegar <kbd>Enter</kbd> abrir</p>
+        </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
     <script src="js/app.js"></script>
 </body>
 
