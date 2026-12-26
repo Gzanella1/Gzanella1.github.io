@@ -131,6 +131,138 @@
         });
     }
 
+    /* ---------- Demo de IA do TCC ---------- */
+    // Exemplos reais de questões geradas pelo protótipo do TCC (repositório TCC-2026).
+    const aiDemo = $('[data-ai-demo]');
+    if (aiDemo) {
+        const EXEMPLOS = [
+            {
+                tipo: 'Previsão',
+                correcao: 'comparação exata de saída',
+                codigo: 'def calcular_media(notas):\n    if len(notas) == 0:\n        return 0\n    soma = 0\n    for nota in notas:\n        soma += nota\n    return soma / len(notas)',
+                pergunta: 'Qual será a saída esperada da função calcular_media para a entrada [7.0, 8.5, 6.0, 10.0]?',
+            },
+            {
+                tipo: 'Modificação',
+                correcao: 'casos de teste em contêiner',
+                codigo: 'def contar_pares(lista):\n    quantidade = 0\n    for i in range(1, len(lista)):\n        if lista[i] % 2 == 0:\n            quantidade += 1\n    return quantidade',
+                pergunta: 'Modifique a função para que ela também retorne uma lista com os números pares encontrados, mantendo a contagem de pares.',
+            },
+            {
+                tipo: 'Descritiva',
+                correcao: 'análise textual pelo LLM',
+                codigo: 'def maior_de_tres(a, b, c):\n    if a > b and a > c:\n        return a\n    elif b > a and b > c:\n        return b\n    else:\n        return c',
+                pergunta: 'Descreva, com suas próprias palavras, como o código funciona passo a passo para encontrar o maior entre três números, sem usar a função max.',
+            },
+        ];
+
+        const codeEl = $('[data-ai-code]', aiDemo);
+        const typeEl = $('[data-ai-type]', aiDemo);
+        const questionEl = $('[data-ai-question]', aiDemo);
+        const graderEl = $('[data-ai-grader]', aiDemo);
+        const statusEl = $('[data-ai-status]', aiDemo);
+        const stepsEl = $('[data-ai-steps]', aiDemo);
+
+        const TOKEN_MS = 45;
+        const PENSAR_MS = 900;
+        const TROCA_MS = 350;
+        const PAUSA_MS = 2600;
+
+        const escapeHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        function highlight(src) {
+            return escapeHtml(src)
+                .replace(/\b(def|if|elif|else|return|for|while|in|and)\b|\b(len|range|print)\b|\b(\d+(?:\.\d+)?)\b/g,
+                    (m, kw, fn, num) => kw ? `<span class="tk-k">${kw}</span>`
+                        : fn ? `<span class="tk-t">${fn}</span>`
+                            : `<span class="tk-b">${num}</span>`)
+                .replace(/(<span class="tk-k">def<\/span> )(\w+)/g, '$1<span class="tk-c">$2</span>');
+        }
+        // Quebra o texto em pedaços curtos, como os tokens que um LLM devolve
+        const tokenize = (t) => t.match(/\s+|[^\s]{1,4}/g) || [];
+
+        stepsEl.innerHTML = EXEMPLOS.map(ex => `<span>${ex.tipo}</span>`).join('');
+        const steps = $$('span', stepsEl);
+
+        let atual = 0;
+        let timers = [];
+        let rodando = false;
+        const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+        const parar = () => { timers.forEach(clearTimeout); timers = []; };
+
+        function marcarPasso(i, ms) {
+            steps.forEach(s => s.classList.remove('is-active'));
+            void stepsEl.offsetWidth;
+            steps[i].style.setProperty('--step-ms', `${ms}ms`);
+            steps[i].classList.add('is-active');
+        }
+
+        function preencher(ex) {
+            codeEl.innerHTML = highlight(ex.codigo);
+            typeEl.textContent = ex.tipo;
+            graderEl.textContent = ex.correcao;
+        }
+
+        function mostrarPronto(i) {
+            const ex = EXEMPLOS[i];
+            preencher(ex);
+            questionEl.textContent = ex.pergunta;
+            statusEl.textContent = 'JSON validado';
+            aiDemo.classList.remove('is-thinking', 'is-swapping');
+            aiDemo.classList.add('is-done');
+            marcarPasso(i, 0);
+        }
+
+        function gerar(i) {
+            const ex = EXEMPLOS[i];
+            const tokens = tokenize(ex.pergunta);
+            marcarPasso(i, TROCA_MS + PENSAR_MS + tokens.length * TOKEN_MS + PAUSA_MS);
+            aiDemo.classList.add('is-swapping');
+            later(() => {
+                preencher(ex);
+                questionEl.textContent = '';
+                aiDemo.classList.remove('is-swapping', 'is-done');
+                aiDemo.classList.add('is-thinking');
+                statusEl.textContent = 'gerando…';
+                let n = 0;
+                const escrever = () => {
+                    questionEl.textContent += tokens[n++];
+                    if (n < tokens.length) {
+                        later(escrever, TOKEN_MS);
+                    } else {
+                        aiDemo.classList.remove('is-thinking');
+                        aiDemo.classList.add('is-done');
+                        statusEl.textContent = 'JSON validado';
+                        later(() => { atual = (atual + 1) % EXEMPLOS.length; gerar(atual); }, PAUSA_MS);
+                    }
+                };
+                later(escrever, PENSAR_MS);
+            }, TROCA_MS);
+        }
+
+        mostrarPronto(0);
+
+        if (!reduceMotion) {
+            let visivel = false;
+            const iniciar = () => { if (!rodando) { rodando = true; gerar(atual); } };
+            const pausar = () => { if (rodando) { rodando = false; parar(); mostrarPronto(atual); } };
+            new IntersectionObserver(([entry]) => {
+                visivel = entry.isIntersecting;
+                if (visivel && !document.hidden) iniciar(); else pausar();
+            }, { threshold: 0.35 }).observe(aiDemo);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) pausar(); else if (visivel) iniciar();
+            });
+            steps.forEach((step, i) => step.addEventListener('click', () => {
+                parar();
+                rodando = true;
+                atual = i;
+                gerar(i);
+            }));
+        } else {
+            steps.forEach((step, i) => step.addEventListener('click', () => { atual = i; mostrarPronto(i); }));
+        }
+    }
+
     /* ---------- Paleta de comandos ---------- */
     const dialog = $('#cmdk');
     const input = $('.cmdk-input', dialog);

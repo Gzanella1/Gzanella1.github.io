@@ -446,6 +446,13 @@ kbd {
     white-space: nowrap;
 }
 
+.marquee-track .mq-ai {
+    background: linear-gradient(95deg, #c4b5fd, #f0abfc 55%, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
 .marquee-track i {
     width: 8px;
     height: 8px;
@@ -791,6 +798,19 @@ kbd {
     color: var(--c);
 }
 
+.tech-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: var(--c);
+}
+
+.tech--ai {
+    border-color: rgba(167, 139, 250, 0.3);
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+        var(--surface);
+}
+
 .tech-count {
     font-family: var(--f-mono);
     font-size: 12px;
@@ -865,7 +885,12 @@ kbd {
     align-items: center;
 }
 
-.project:nth-child(even) .cover {
+/* Capa sempre na coluna mais larga, alternando o lado */
+.project:nth-child(odd) {
+    grid-template-columns: 1fr 1.2fr;
+}
+
+.project:nth-child(odd) .cover {
     order: 2;
 }
 
@@ -984,6 +1009,437 @@ kbd {
 .chip-d {
     bottom: 22%;
     left: 8%;
+}
+
+/* =========================================================
+   TCC: IA generativa
+   ========================================================= */
+.project-title em {
+    font-style: normal;
+    background: linear-gradient(95deg, #c4b5fd 0%, #f0abfc 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.project-official {
+    margin: -4px 0 18px;
+    padding-left: 14px;
+    border-left: 2px solid #a78bfa;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.project-official span {
+    display: block;
+    margin-bottom: 2px;
+    color: #c4b5fd;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Capa: o LLM lê o código do estudante e escreve a pergunta */
+.cover--ai {
+    background: #0b0816;
+    border-color: rgba(167, 139, 250, 0.22);
+}
+
+.cover--ai::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+.project:hover .cover--ai > :not(.chip):not(.keys) {
+    transform: none;
+}
+
+.ai-aurora {
+    position: absolute;
+    inset: -20%;
+    z-index: -2;
+    background:
+        radial-gradient(40% 50% at 22% 30%, rgba(124, 58, 237, 0.5), transparent 70%),
+        radial-gradient(35% 45% at 80% 75%, rgba(34, 211, 238, 0.2), transparent 70%),
+        radial-gradient(30% 40% at 70% 15%, rgba(236, 72, 153, 0.25), transparent 70%);
+    filter: blur(24px);
+    animation: aurora 16s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    to {
+        transform: translate(4%, -3%) rotate(8deg) scale(1.08);
+    }
+}
+
+.ai-scene {
+    position: absolute;
+    inset: 0;
+}
+
+.ai-panel {
+    position: absolute;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(12, 9, 24, 0.86);
+    box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    transition: opacity 0.35s;
+}
+
+.cover--ai.is-swapping .ai-panel {
+    opacity: 0;
+}
+
+/* Código do estudante: canto superior esquerdo */
+.ai-input {
+    top: 7%;
+    left: 5%;
+    width: 60%;
+}
+
+.ai-panel-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2cqi 2.8cqi;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ai-panel-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.ai-panel-bar span {
+    margin-left: auto;
+    font-family: var(--f-mono);
+    font-size: clamp(8.5px, 1.9cqi, 11px);
+    color: #9a8fb8;
+}
+
+.ai-code {
+    box-sizing: content-box;
+    min-height: calc(7 * 1.6em);
+    margin: 0;
+    padding: 2.4cqi 3cqi 2.8cqi;
+    font-family: var(--f-mono);
+    font-size: clamp(8px, 2.05cqi, 12.5px);
+    line-height: 1.6;
+    color: #e6e1f2;
+    white-space: pre;
+}
+
+/* LLM: canto superior direito */
+.ai-core {
+    position: absolute;
+    top: 7%;
+    right: 4%;
+    display: flex;
+    align-items: center;
+    gap: 2.2cqi;
+}
+
+.ai-orb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(34px, 9cqi, 60px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2d1f55, #0d0a1a 70%);
+    box-shadow: 0 0 40px -4px rgba(139, 92, 246, 0.8);
+}
+
+.ai-orb::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #8b5cf6, #22d3ee, #ec4899, #8b5cf6);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: spin 5s linear infinite;
+}
+
+.ai-orb::after {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    animation: orb-ring 2.4s ease-out infinite;
+}
+
+.ai-orb svg {
+    width: 48%;
+    height: 48%;
+    fill: #efe7ff;
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.95));
+}
+
+.cover--ai.is-thinking .ai-orb svg {
+    animation: twinkle 0.7s ease-in-out infinite alternate;
+}
+
+.cover--ai.is-thinking .ai-orb::before {
+    animation-duration: 1.4s;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes orb-ring {
+    from {
+        transform: scale(0.85);
+        opacity: 0.9;
+    }
+
+    to {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle {
+    to {
+        transform: scale(0.82) rotate(12deg);
+        opacity: 0.75;
+    }
+}
+
+.ai-core-text {
+    display: grid;
+    gap: 0.4cqi;
+}
+
+.ai-core-name {
+    font-size: clamp(12px, 2.8cqi, 17px);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ai-core-model,
+.ai-core-status {
+    font-family: var(--f-mono);
+    font-size: clamp(8.5px, 1.8cqi, 11px);
+    white-space: nowrap;
+}
+
+.ai-core-model {
+    color: #b9b0d6;
+}
+
+.ai-core-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #86efac;
+}
+
+.ai-core-status::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+}
+
+.cover--ai.is-thinking .ai-core-status {
+    color: #d8b4fe;
+}
+
+/* Questão gerada: canto inferior direito, sobre o código */
+.ai-output {
+    right: 5%;
+    bottom: 10%;
+    width: 50%;
+    padding: 2.8cqi 3cqi;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(250, 248, 255, 0.97);
+    color: #1b1530;
+}
+
+.ai-output-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 1.8cqi;
+}
+
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.7cqi 1.6cqi;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7c3aed, #db2777);
+    color: #fff;
+    font-size: clamp(7.5px, 1.65cqi, 10.5px);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ai-badge svg {
+    width: 1.2em;
+    height: 1.2em;
+    fill: currentColor;
+}
+
+.ai-type {
+    padding: 0.5cqi 1.4cqi;
+    border-radius: 999px;
+    border: 1px solid rgba(109, 79, 216, 0.3);
+    color: #6d4fd8;
+    font-family: var(--f-mono);
+    font-size: clamp(7.5px, 1.65cqi, 10.5px);
+    white-space: nowrap;
+}
+
+.ai-question {
+    min-height: calc(4 * 1.4em);
+    font-size: clamp(9.5px, 2.35cqi, 14px);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.ai-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: #7c3aed;
+    animation: blink 1s steps(2, start) infinite;
+}
+
+.cover--ai.is-done .ai-caret {
+    opacity: 0;
+    animation: none;
+}
+
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.ai-output-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 1.8cqi;
+    padding-top: 1.6cqi;
+    border-top: 1px solid rgba(27, 21, 48, 0.1);
+    color: #6b6385;
+    font-size: clamp(8px, 1.75cqi, 11px);
+    white-space: nowrap;
+}
+
+.ai-output-foot strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0.5cqi 1.4cqi;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.4s, transform 0.4s var(--ease);
+}
+
+.cover--ai.is-done .ai-output-foot strong {
+    opacity: 1;
+    transform: none;
+}
+
+/* Exemplos: barrinhas no canto inferior esquerdo */
+.ai-steps {
+    position: absolute;
+    left: 5%;
+    bottom: 7%;
+    display: flex;
+    gap: 6px;
+}
+
+.ai-steps span {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: clamp(18px, 5cqi, 30px);
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 0;
+    cursor: pointer;
+}
+
+.ai-steps span.is-active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c4b5fd;
+    transform-origin: left;
+    animation: step-fill var(--step-ms, 7000ms) linear forwards;
+}
+
+@keyframes step-fill {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+/* No celular a capa fica um pouco mais alta para o código e a pergunta não se sobreporem */
+@media (max-width: 560px) {
+    .cover--ai {
+        aspect-ratio: 10 / 9;
+    }
+}
+
+/* Capa estreita: o LLM vira só o orbe */
+@container (max-width: 470px) {
+    .ai-core-text {
+        display: none;
+    }
+
+    .ai-output {
+        right: 5%;
+        bottom: 7%;
+        width: 64%;
+        padding: 10px 12px;
+    }
+
+    .ai-output-head .ai-badge svg {
+        display: none;
+    }
 }
 
 /* DesPensa */
@@ -1641,7 +2097,11 @@ kbd {
         grid-template-columns: 1fr;
     }
 
-    .project:nth-child(even) .cover {
+    .project:nth-child(odd) {
+        grid-template-columns: 1fr;
+    }
+
+    .project:nth-child(odd) .cover {
         order: 0;
     }
 }
